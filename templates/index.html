@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>多股票 MA 查詢</title>
+</head>
+<body>
+
+<h2>股票均線查詢</h2>
+
+<form method="post">
+    股票代號 (空格或逗號分隔): <input type="text" name="symbols" required>
+    <button type="submit">查詢</button>
+</form>
+
+{% if results %}
+<table border="1" cellpadding="5" style="margin-top:20px;">
+    <tr>
+        <th>股票</th>
+        <th>今天 MA5</th>
+        <th>今天 MA20</th>
+        <th>昨天 MA5</th>
+        <th>昨天 MA20</th>
+        <th>訊號</th>
+        <th>錯誤</th>
+    </tr>
+
+    {% for r in results %}
+    <tr>
+        <td>{{ r.symbol }}</td>
+        <td>{{ r.today_ma5 }}</td>
+        <td>{{ r.today_ma20 }}</td>
+        <td>{{ r.yesterday_ma5 }}</td>
+        <td>{{ r.yesterday_ma20 }}</td>
+        <td>{{ r.signal }}</td>
+        <td>{{ r.error }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endif %}
+
+</body>
+</html>
